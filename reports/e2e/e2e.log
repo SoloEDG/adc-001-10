@@ -1,0 +1,63 @@
+== E2E 1: 首屏渲染与内置核对组 ==
+PASS  顶部保留当前运行编号 run-0248
+PASS  报告导航项带记录数徽标 5
+PASS  界面记录表含 run-0243
+PASS  界面记录表含 run-0244
+PASS  界面记录表含 run-0245
+PASS  界面记录表含 run-0246
+PASS  界面记录表含 run-0247
+PASS  界面筛选区显示成功均值 94s
+PASS  界面筛选区显示污染均值 74.4s
+PASS  界面筛选区显示污染幅度 19.6s
+PASS  界面筛选区列出排除编号
+PASS  默认 4 节点容量重验如实告警 worker-02 114/96
+PASS  默认恢复结论 33%
+== E2E 2: 首屏导出与仓库报告逐值一致 ==
+PASS  JSON 下载文件名  — migration-performance-report.json
+PASS  CSV 下载文件名  — migration-performance-report.csv
+PASS  MD 下载文件名  — migration-performance-report.md
+PASS  首屏导出 JSON 与 scripts 导出报告（除生成时间）深相等
+PASS  首屏导出 CSV 与仓库 CSV 字节一致  — 3216 vs 3216 bytes
+PASS  首屏导出 Markdown 与仓库报告（除生成时间行）一致
+== E2E 3: 修改参数 → 容量/状态/恢复重验 ==
+PASS  6 节点容量重验通过  — 容量重新验证 | 通过 | 当前目标：6 节点 · 参数分片（6n-parameter-sharding） | 最大利用率 68.8% · 所有节点未超过容量边界
+PASS  拓扑面板容量结论同步为通过且指向 worker-04 66/96  — 容量校验通过：6 节点参数分片下最大占用 68.8%（worker-04 66/96 GB）
+PASS  全量复制容量通过 84.4%
+PASS  切回参数分片后节点仍为 6
+== E2E 4: 工作台动作追加记录（成功 / 中断未恢复 / 续跑成功） ==
+PASS  运行迁移后追加 run-0248 并自动选中详情  — run-0248
+PASS  run-0248 快照为 6 节点目标拓扑版本
+PASS  run-0248 容量重验结论为通过 68.8%
+PASS  run-0248 恢复 100%
+PASS  模拟中断追加 run-0249
+PASS  run-0249 保留已确认分片 S0、S1
+PASS  run-0249 保留失败阶段 提交目标拓扑
+PASS  调度面板进入 PAUSED
+PASS  状态摘要卡显示 PAUSED 与 33%
+PASS  继续迁移追加 run-0250 成功记录（不覆盖 run-0249）
+PASS  run-0250 记录续跑来源 run-0249
+PASS  run-0250 暂停次数为 1
+PASS  run-0249 仍在记录表中且为中断状态
+PASS  localStorage 归档持久化 8 条  — stored=8
+== E2E 5: 含实时运行的导出与界面聚合一致 ==
+PASS  最终导出含 run-0243..run-0250  — run-0243,run-0244,run-0245,run-0246,run-0247,run-0248,run-0249,run-0250
+PASS  4n 组筛选不变（3 成功均值 94，排除 0246/0247）
+PASS  6n 组：run-0248/0250 成功、run-0249 中断排除
+PASS  报告级筛选核对仍锚定原始两组
+PASS  最终 CSV 含 run-0248
+PASS  最终 CSV 含 run-0249
+PASS  最终 CSV 含 run-0250
+PASS  最终 CSV run-0249 标记中断未恢复与失败阶段
+PASS  最终 MD 含续跑关系与新配置组
+PASS  界面 6n 组卡片显示成功 2 / 中断 1 与均值 94s
+PASS  界面 6n 组卡片列出排除 run-0249
+== E2E 6: 刷新持久化 + 重置实验不覆盖历史 ==
+PASS  刷新后 8 条记录仍在（持久化）
+PASS  重置后记录数仍为 8（历史不被覆盖）
+PASS  重置后参数回到 4 节点
+PASS  重置后首条记录仍是 run-0243
+PASS  重置后本地归档仍为 8 条
+PASS  无 React 页面异常
+PASS  无 console error
+
+E2E 55/55 passed

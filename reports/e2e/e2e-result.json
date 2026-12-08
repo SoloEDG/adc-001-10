@@ -1,0 +1,277 @@
+[
+  {
+    "name": "顶部保留当前运行编号 run-0248",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "报告导航项带记录数徽标 5",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "界面记录表含 run-0243",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "界面记录表含 run-0244",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "界面记录表含 run-0245",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "界面记录表含 run-0246",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "界面记录表含 run-0247",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "界面筛选区显示成功均值 94s",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "界面筛选区显示污染均值 74.4s",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "界面筛选区显示污染幅度 19.6s",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "界面筛选区列出排除编号",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "默认 4 节点容量重验如实告警 worker-02 114/96",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "默认恢复结论 33%",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "JSON 下载文件名",
+    "ok": true,
+    "detail": "migration-performance-report.json"
+  },
+  {
+    "name": "CSV 下载文件名",
+    "ok": true,
+    "detail": "migration-performance-report.csv"
+  },
+  {
+    "name": "MD 下载文件名",
+    "ok": true,
+    "detail": "migration-performance-report.md"
+  },
+  {
+    "name": "首屏导出 JSON 与 scripts 导出报告（除生成时间）深相等",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "首屏导出 CSV 与仓库 CSV 字节一致",
+    "ok": true,
+    "detail": "3216 vs 3216 bytes"
+  },
+  {
+    "name": "首屏导出 Markdown 与仓库报告（除生成时间行）一致",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "6 节点容量重验通过",
+    "ok": true,
+    "detail": "容量重新验证 | 通过 | 当前目标：6 节点 · 参数分片（6n-parameter-sharding） | 最大利用率 68.8% · 所有节点未超过容量边界"
+  },
+  {
+    "name": "拓扑面板容量结论同步为通过且指向 worker-04 66/96",
+    "ok": true,
+    "detail": "容量校验通过：6 节点参数分片下最大占用 68.8%（worker-04 66/96 GB）"
+  },
+  {
+    "name": "全量复制容量通过 84.4%",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "切回参数分片后节点仍为 6",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "运行迁移后追加 run-0248 并自动选中详情",
+    "ok": true,
+    "detail": "run-0248"
+  },
+  {
+    "name": "run-0248 快照为 6 节点目标拓扑版本",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "run-0248 容量重验结论为通过 68.8%",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "run-0248 恢复 100%",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "模拟中断追加 run-0249",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "run-0249 保留已确认分片 S0、S1",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "run-0249 保留失败阶段 提交目标拓扑",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "调度面板进入 PAUSED",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "状态摘要卡显示 PAUSED 与 33%",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "继续迁移追加 run-0250 成功记录（不覆盖 run-0249）",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "run-0250 记录续跑来源 run-0249",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "run-0250 暂停次数为 1",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "run-0249 仍在记录表中且为中断状态",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "localStorage 归档持久化 8 条",
+    "ok": true,
+    "detail": "stored=8"
+  },
+  {
+    "name": "最终导出含 run-0243..run-0250",
+    "ok": true,
+    "detail": "run-0243,run-0244,run-0245,run-0246,run-0247,run-0248,run-0249,run-0250"
+  },
+  {
+    "name": "4n 组筛选不变（3 成功均值 94，排除 0246/0247）",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "6n 组：run-0248/0250 成功、run-0249 中断排除",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "报告级筛选核对仍锚定原始两组",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "最终 CSV 含 run-0248",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "最终 CSV 含 run-0249",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "最终 CSV 含 run-0250",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "最终 CSV run-0249 标记中断未恢复与失败阶段",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "最终 MD 含续跑关系与新配置组",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "界面 6n 组卡片显示成功 2 / 中断 1 与均值 94s",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "界面 6n 组卡片列出排除 run-0249",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "刷新后 8 条记录仍在（持久化）",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "重置后记录数仍为 8（历史不被覆盖）",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "重置后参数回到 4 节点",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "重置后首条记录仍是 run-0243",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "重置后本地归档仍为 8 条",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "无 React 页面异常",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "无 console error",
+    "ok": true,
+    "detail": ""
+  }
+]

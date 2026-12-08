@@ -1,0 +1,115 @@
+== 1. 构造核对台账：一组成功运行 + 一组中断后未恢复运行 ==
+  PASS  记录总数为 5  — actual=5 expected=5
+  PASS  运行编号序列  — actual=["run-0243","run-0244","run-0245","run-0246","run-0247"] expected=["run-0243","run-0244","run-0245","run-0246","run-0247"]
+  PASS  成功组编号  — actual=["run-0243","run-0244","run-0245"] expected=["run-0243","run-0244","run-0245"]
+  PASS  中断未恢复组编号  — actual=["run-0246","run-0247"] expected=["run-0246","run-0247"]
+== 2. 每条记录：阶段耗时之和必须等于报告总时长 ==
+  PASS  run-0243 阶段守恒（阶段和=总时长=传输+其余阶段）  — phases=[freeze:8,package:21,transfer:47,restore:18] sum=94 total=94 transfer=47
+  PASS  run-0244 阶段守恒（阶段和=总时长=传输+其余阶段）  — phases=[freeze:8,package:21,transfer:47,restore:18] sum=94 total=94 transfer=47
+  PASS  run-0245 阶段守恒（阶段和=总时长=传输+其余阶段）  — phases=[freeze:8,package:21,transfer:47,restore:18] sum=94 total=94 transfer=47
+  PASS  run-0246 阶段守恒（阶段和=总时长=传输+其余阶段）  — phases=[freeze:8,package:21,transfer:16,restore:0] sum=45 total=45 transfer=16
+  PASS  run-0247 阶段守恒（阶段和=总时长=传输+其余阶段）  — phases=[freeze:8,package:21,transfer:16,restore:0] sum=45 total=45 transfer=16
+  PASS  成功运行默认配置阶段秒数  — actual=[8,21,47,18] expected=[8,21,47,18]
+  PASS  成功运行总时长  — actual=true expected=true
+  PASS  成功运行传输耗时  — actual=[47,47,47] expected=[47,47,47]
+  PASS  中断运行阶段实际秒数  — actual=[8,21,16,0] expected=[8,21,16,0]
+  PASS  中断运行总时长  — actual=[45,45] expected=[45,45]
+  PASS  中断运行失败阶段  — actual=[["transfer","提交目标拓扑"],["transfer","提交目标拓扑"]] expected=[["transfer","提交目标拓扑"],["transfer","提交目标拓扑"]]
+  PASS  中断运行已确认分片  — actual=[["S0","S1"],["S0","S1"]] expected=[["S0","S1"],["S0","S1"]]
+  PASS  中断运行恢复结论  — actual=true expected=true
+  PASS  成功运行恢复结论  — actual=true expected=true
+  PASS  暂停次数：成功组 0 / 中断组 1  — actual=[[0,0,0],[1,1]] expected=[[0,0,0],[1,1]]
+== 3. 必留字段：源/目标拓扑版本、检查点摘要、分片字节 ==
+  PASS  run-0243 含源拓扑版本
+  PASS  run-0243 含目标拓扑版本
+  PASS  run-0243 含输入检查点摘要
+  PASS  run-0243 分片字节快照  — actual=[["S0",18,36,54],["S1",20,40,60],["S2",16,32,48],["S3",22,44,66],["S4",14,28,42],["S5",18,36,54]] expected=[["S0",18,36,54],["S1",20,40,60],["S2",16,32,48],["S3",22,44,66],["S4",14,28,42],["S5",18,36,54]]
+  PASS  run-0244 含源拓扑版本
+  PASS  run-0244 含目标拓扑版本
+  PASS  run-0244 含输入检查点摘要
+  PASS  run-0244 分片字节快照  — actual=[["S0",18,36,54],["S1",20,40,60],["S2",16,32,48],["S3",22,44,66],["S4",14,28,42],["S5",18,36,54]] expected=[["S0",18,36,54],["S1",20,40,60],["S2",16,32,48],["S3",22,44,66],["S4",14,28,42],["S5",18,36,54]]
+  PASS  run-0245 含源拓扑版本
+  PASS  run-0245 含目标拓扑版本
+  PASS  run-0245 含输入检查点摘要
+  PASS  run-0245 分片字节快照  — actual=[["S0",18,36,54],["S1",20,40,60],["S2",16,32,48],["S3",22,44,66],["S4",14,28,42],["S5",18,36,54]] expected=[["S0",18,36,54],["S1",20,40,60],["S2",16,32,48],["S3",22,44,66],["S4",14,28,42],["S5",18,36,54]]
+  PASS  run-0246 含源拓扑版本
+  PASS  run-0246 含目标拓扑版本
+  PASS  run-0246 含输入检查点摘要
+  PASS  run-0246 分片字节快照  — actual=[["S0",18,36,54],["S1",20,40,60],["S2",16,32,48],["S3",22,44,66],["S4",14,28,42],["S5",18,36,54]] expected=[["S0",18,36,54],["S1",20,40,60],["S2",16,32,48],["S3",22,44,66],["S4",14,28,42],["S5",18,36,54]]
+  PASS  run-0247 含源拓扑版本
+  PASS  run-0247 含目标拓扑版本
+  PASS  run-0247 含输入检查点摘要
+  PASS  run-0247 分片字节快照  — actual=[["S0",18,36,54],["S1",20,40,60],["S2",16,32,48],["S3",22,44,66],["S4",14,28,42],["S5",18,36,54]] expected=[["S0",18,36,54],["S1",20,40,60],["S2",16,32,48],["S3",22,44,66],["S4",14,28,42],["S5",18,36,54]]
+== 4. 报告聚合与筛选：失败/未完成运行不得进入成功均值 ==
+  PASS  配置分组数  — actual=1 expected=1
+  PASS  组内运行数 5（3 成功 + 2 中断）  — actual=[5,3,2] expected=[5,3,2]
+  PASS  成功均值总时长  — actual=94 expected=94
+  PASS  成功均值传输时长  — actual=47 expected=47
+  PASS  阶段均值  — actual={"freeze":8,"package":21,"transfer":47,"restore":18} expected={"freeze":8,"package":21,"transfer":47,"restore":18}
+  PASS  被排除编号  — actual=["run-0246","run-0247"] expected=["run-0246","run-0247"]
+  PASS  筛选核对-计入均值  — actual=["run-0243","run-0244","run-0245"] expected=["run-0243","run-0244","run-0245"]
+  PASS  筛选核对-排除  — actual=["run-0246","run-0247"] expected=["run-0246","run-0247"]
+  PASS  正确成功均值  — actual=94 expected=94
+  PASS  错误混入后的均值 (94*3+45*2)/5  — actual=74.4 expected=74.4
+  PASS  污染幅度  — actual=19.6 expected=19.6
+  PASS  守恒标记覆盖全部记录
+  PASS  朴素全量均值确实被污染  — naive=74.4
+== 5. 导出序列化：JSON / CSV / Markdown 与界面同模型、保留运行编号 ==
+  PASS  JSON 往返后记录数  — actual=5 expected=5
+  PASS  JSON 保留全部运行编号  — actual=["run-0243","run-0244","run-0245","run-0246","run-0247"] expected=["run-0243","run-0244","run-0245","run-0246","run-0247"]
+  PASS  JSON 筛选结论一致  — actual=94 expected=94
+  PASS  CSV 行数（表头 + 5 运行）  — actual=6 expected=6
+  PASS  CSV 含运行编号 run-0243
+  PASS  CSV 含运行编号 run-0244
+  PASS  CSV 含运行编号 run-0245
+  PASS  CSV 含运行编号 run-0246
+  PASS  CSV 含运行编号 run-0247
+  PASS  CSV 含源/目标拓扑版本
+  PASS  CSV 含分片字节明细
+  PASS  CSV 含暂停次数列与失败阶段
+  PASS  CSV 守恒列全部 OK
+  PASS  Markdown 含「run-0243」
+  PASS  Markdown 含「run-0244」
+  PASS  Markdown 含「run-0245」
+  PASS  Markdown 含「run-0246」
+  PASS  Markdown 含「run-0247」
+  PASS  Markdown 含「94s」
+  PASS  Markdown 含「74.4s」
+  PASS  Markdown 含「run-0246, run-0247」
+  PASS  Markdown 含「source-topology/」
+  PASS  Markdown 含「target-topology/」
+  PASS  Markdown 含「checkpoint-48200」
+  PASS  Markdown 含「a91c-e20f-53b8-c184-14da-7f33」
+  PASS  Markdown 含「提交目标拓扑」
+  PASS  Markdown 含「S0、S1」
+  PASS  Markdown 含「阶段耗时」
+  PASS  已写出 reports/migration-performance-report.json  — 52979 bytes
+  PASS  已写出 reports/migration-performance-report.csv  — 2280 bytes
+  PASS  已写出 reports/migration-performance-report.md  — 8318 bytes
+== 6. 修改参数后重新验证容量 / 状态摘要 / 恢复结论 ==
+  PASS  4 节点分片容量判定（与界面节点卡片 114/96 同源）  — actual=[false,118.8] expected=[false,118.8]
+  PASS  4 节点唯一超限节点 worker-02 114/96 GB  — worker-02 114/96 GB
+  PASS  worker-01 恰好 96/96  — actual="96/96" expected="96/96"
+  PASS  界面进度条钳制逻辑仍显示满条（used/capacity 原文保留）
+  PASS  2 节点分片判定超限  — actual=false expected=false
+  PASS  2 节点列出超限节点  — worker-01 144/96 GB；worker-02 180/96 GB
+  PASS  3 节点分片判定超限  — actual=false expected=false
+  PASS  5 节点轮询分配仍有 worker-01 108/96 超限  — actual=false expected=false
+  PASS  5 节点超限详情  — worker-01 108/96 GB
+  PASS  参数调整为 6 节点后容量通过  — actual=true expected=true
+  PASS  6 节点最大占用 66/96  — actual=68.8 expected=68.8
+  PASS  7 节点容量通过  — actual=true expected=true
+  PASS  2 节点全量复制容量通过（324<=384）  — actual=[true,84.4] expected=[true,84.4]
+  PASS  中断态恢复结论  — actual={"percent":33,"ok":false} expected={"percent":33,"ok":false}
+  PASS  全确认恢复结论  — actual={"percent":100,"ok":true} expected={"percent":100,"ok":true}
+== 7. 历史运行只追加：参数变更产生新记录，种子快照不得被覆盖 ==
+  PASS  下一条运行编号衔接界面 run-0248  — actual=248 expected=248
+  PASS  种子台账序列化结果未被修改
+  PASS  追加后台账长度  — actual=6 expected=6
+  PASS  历史编号仍在且顺序不变  — actual=["run-0243","run-0244","run-0245","run-0246","run-0247"] expected=["run-0243","run-0244","run-0245","run-0246","run-0247"]
+  PASS  新记录为 run-0248 且配置已快照为 6 节点  — actual=["run-0248",6,true] expected=["run-0248",6,true]
+  PASS  新记录自带完整拓扑版本与检查点摘要
+  PASS  追加后成功计数 4、中断仍为 2  — actual=[4,2] expected=[4,2]
+  PASS  同配置组均值不被新配置运行污染  — actual=94 expected=94
+
+ALL CHECKS PASSED (106 assertions). 报告已导出到 /workspace/adc-001-0-1代码生成-10/reports

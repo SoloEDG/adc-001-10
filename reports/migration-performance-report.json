@@ -1,0 +1,2036 @@
+{
+  "title": "迁移性能对比报告",
+  "generatedAt": "2026-12-08T16:34:48.359Z",
+  "reportVersion": "1.0",
+  "lab": "Checkpoint Transfer Lab · adc-001",
+  "linkBandwidthGbps": 7.2,
+  "phaseLabels": {
+    "freeze": "冻结",
+    "package": "打包",
+    "transfer": "传输",
+    "restore": "恢复"
+  },
+  "sourceTopology": {
+    "version": "source-topology/decoder-v4-4worker-parameter-sharding/v1.4.0",
+    "name": "decoder-v4 源训练拓扑 · 4 worker · 参数分片",
+    "nodes": 4,
+    "mode": "PARAMETER SHARDING"
+  },
+  "records": [
+    {
+      "id": "run-0243",
+      "seq": 243,
+      "createdAt": "2026-12-08T09:24:31+08:00",
+      "source": "seed",
+      "status": "success",
+      "config": {
+        "nodes": 4,
+        "partitioned": true
+      },
+      "sourceTopology": {
+        "version": "source-topology/decoder-v4-4worker-parameter-sharding/v1.4.0",
+        "name": "decoder-v4 源训练拓扑 · 4 worker · 参数分片",
+        "nodes": 4,
+        "mode": "PARAMETER SHARDING"
+      },
+      "targetTopology": {
+        "version": "target-topology/4-worker-parameter-sharding/v1",
+        "name": "目标迁移拓扑 · 4 工作节点 · 参数分片",
+        "nodes": 4,
+        "mode": "PARAMETER SHARDING"
+      },
+      "targetLayoutDigest": "aa3e0f02",
+      "capacity": {
+        "valid": false,
+        "maxUtilizationPct": 118.8,
+        "overloadedNodes": [
+          "worker-02 114/96 GB"
+        ],
+        "slots": [
+          {
+            "nodeId": "worker-01",
+            "shardIds": [
+              "S0",
+              "S4"
+            ],
+            "usedGb": 96,
+            "capacityGb": 96,
+            "utilizationPct": 100,
+            "overCapacity": false
+          },
+          {
+            "nodeId": "worker-02",
+            "shardIds": [
+              "S1",
+              "S5"
+            ],
+            "usedGb": 114,
+            "capacityGb": 96,
+            "utilizationPct": 118.8,
+            "overCapacity": true
+          },
+          {
+            "nodeId": "worker-03",
+            "shardIds": [
+              "S2"
+            ],
+            "usedGb": 48,
+            "capacityGb": 96,
+            "utilizationPct": 50,
+            "overCapacity": false
+          },
+          {
+            "nodeId": "worker-04",
+            "shardIds": [
+              "S3"
+            ],
+            "usedGb": 66,
+            "capacityGb": 96,
+            "utilizationPct": 68.8,
+            "overCapacity": false
+          }
+        ]
+      },
+      "checkpoint": {
+        "id": "checkpoint-48200",
+        "model": "decoder-v4 / 18B",
+        "globalStep": 48200,
+        "optimizer": "AdamW",
+        "globalBatch": 512,
+        "shardCount": 6,
+        "tensorBytesGb": 108,
+        "optimizerBytesGb": 216,
+        "totalBytesGb": 324,
+        "digest": "a91c-e20f-53b8-c184-14da-7f33",
+        "integrity": "crc32 verified · tensor/optimizer digest 确定性样例"
+      },
+      "shards": [
+        {
+          "id": "S0",
+          "weightGb": 18,
+          "optimizerGb": 36,
+          "totalGb": 54,
+          "tensorDigest": "a91c"
+        },
+        {
+          "id": "S1",
+          "weightGb": 20,
+          "optimizerGb": 40,
+          "totalGb": 60,
+          "tensorDigest": "e20f"
+        },
+        {
+          "id": "S2",
+          "weightGb": 16,
+          "optimizerGb": 32,
+          "totalGb": 48,
+          "tensorDigest": "53b8"
+        },
+        {
+          "id": "S3",
+          "weightGb": 22,
+          "optimizerGb": 44,
+          "totalGb": 66,
+          "tensorDigest": "c184"
+        },
+        {
+          "id": "S4",
+          "weightGb": 14,
+          "optimizerGb": 28,
+          "totalGb": 42,
+          "tensorDigest": "14da"
+        },
+        {
+          "id": "S5",
+          "weightGb": 18,
+          "optimizerGb": 36,
+          "totalGb": 54,
+          "tensorDigest": "7f33"
+        }
+      ],
+      "pauseCount": 0,
+      "phases": [
+        {
+          "key": "freeze",
+          "label": "冻结",
+          "seconds": 8,
+          "state": "done"
+        },
+        {
+          "key": "package",
+          "label": "打包",
+          "seconds": 21,
+          "state": "done"
+        },
+        {
+          "key": "transfer",
+          "label": "传输",
+          "seconds": 47,
+          "state": "done"
+        },
+        {
+          "key": "restore",
+          "label": "恢复",
+          "seconds": 18,
+          "state": "done"
+        }
+      ],
+      "transferSeconds": 47,
+      "durationSeconds": 94,
+      "confirmedShards": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "failedPhase": null,
+      "failedStageLabel": null,
+      "recovery": {
+        "status": "verified",
+        "confirmedShards": [
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "matchedShards": [
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "expectedShardCount": 6,
+        "verifiedCount": 6,
+        "percent": 100,
+        "digestCheck": "all-match",
+        "conclusion": "恢复校验通过：6/6 分片 tensor/optimizer 摘要全部 MATCH，global step 48200 一致。"
+      },
+      "resumedFrom": null,
+      "note": "核对组 A（成功组）1/3：基线配置全量迁移并通过恢复校验"
+    },
+    {
+      "id": "run-0244",
+      "seq": 244,
+      "createdAt": "2026-12-08T09:29:58+08:00",
+      "source": "seed",
+      "status": "success",
+      "config": {
+        "nodes": 4,
+        "partitioned": true
+      },
+      "sourceTopology": {
+        "version": "source-topology/decoder-v4-4worker-parameter-sharding/v1.4.0",
+        "name": "decoder-v4 源训练拓扑 · 4 worker · 参数分片",
+        "nodes": 4,
+        "mode": "PARAMETER SHARDING"
+      },
+      "targetTopology": {
+        "version": "target-topology/4-worker-parameter-sharding/v1",
+        "name": "目标迁移拓扑 · 4 工作节点 · 参数分片",
+        "nodes": 4,
+        "mode": "PARAMETER SHARDING"
+      },
+      "targetLayoutDigest": "aa3e0f02",
+      "capacity": {
+        "valid": false,
+        "maxUtilizationPct": 118.8,
+        "overloadedNodes": [
+          "worker-02 114/96 GB"
+        ],
+        "slots": [
+          {
+            "nodeId": "worker-01",
+            "shardIds": [
+              "S0",
+              "S4"
+            ],
+            "usedGb": 96,
+            "capacityGb": 96,
+            "utilizationPct": 100,
+            "overCapacity": false
+          },
+          {
+            "nodeId": "worker-02",
+            "shardIds": [
+              "S1",
+              "S5"
+            ],
+            "usedGb": 114,
+            "capacityGb": 96,
+            "utilizationPct": 118.8,
+            "overCapacity": true
+          },
+          {
+            "nodeId": "worker-03",
+            "shardIds": [
+              "S2"
+            ],
+            "usedGb": 48,
+            "capacityGb": 96,
+            "utilizationPct": 50,
+            "overCapacity": false
+          },
+          {
+            "nodeId": "worker-04",
+            "shardIds": [
+              "S3"
+            ],
+            "usedGb": 66,
+            "capacityGb": 96,
+            "utilizationPct": 68.8,
+            "overCapacity": false
+          }
+        ]
+      },
+      "checkpoint": {
+        "id": "checkpoint-48200",
+        "model": "decoder-v4 / 18B",
+        "globalStep": 48200,
+        "optimizer": "AdamW",
+        "globalBatch": 512,
+        "shardCount": 6,
+        "tensorBytesGb": 108,
+        "optimizerBytesGb": 216,
+        "totalBytesGb": 324,
+        "digest": "a91c-e20f-53b8-c184-14da-7f33",
+        "integrity": "crc32 verified · tensor/optimizer digest 确定性样例"
+      },
+      "shards": [
+        {
+          "id": "S0",
+          "weightGb": 18,
+          "optimizerGb": 36,
+          "totalGb": 54,
+          "tensorDigest": "a91c"
+        },
+        {
+          "id": "S1",
+          "weightGb": 20,
+          "optimizerGb": 40,
+          "totalGb": 60,
+          "tensorDigest": "e20f"
+        },
+        {
+          "id": "S2",
+          "weightGb": 16,
+          "optimizerGb": 32,
+          "totalGb": 48,
+          "tensorDigest": "53b8"
+        },
+        {
+          "id": "S3",
+          "weightGb": 22,
+          "optimizerGb": 44,
+          "totalGb": 66,
+          "tensorDigest": "c184"
+        },
+        {
+          "id": "S4",
+          "weightGb": 14,
+          "optimizerGb": 28,
+          "totalGb": 42,
+          "tensorDigest": "14da"
+        },
+        {
+          "id": "S5",
+          "weightGb": 18,
+          "optimizerGb": 36,
+          "totalGb": 54,
+          "tensorDigest": "7f33"
+        }
+      ],
+      "pauseCount": 0,
+      "phases": [
+        {
+          "key": "freeze",
+          "label": "冻结",
+          "seconds": 8,
+          "state": "done"
+        },
+        {
+          "key": "package",
+          "label": "打包",
+          "seconds": 21,
+          "state": "done"
+        },
+        {
+          "key": "transfer",
+          "label": "传输",
+          "seconds": 47,
+          "state": "done"
+        },
+        {
+          "key": "restore",
+          "label": "恢复",
+          "seconds": 18,
+          "state": "done"
+        }
+      ],
+      "transferSeconds": 47,
+      "durationSeconds": 94,
+      "confirmedShards": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "failedPhase": null,
+      "failedStageLabel": null,
+      "recovery": {
+        "status": "verified",
+        "confirmedShards": [
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "matchedShards": [
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "expectedShardCount": 6,
+        "verifiedCount": 6,
+        "percent": 100,
+        "digestCheck": "all-match",
+        "conclusion": "恢复校验通过：6/6 分片 tensor/optimizer 摘要全部 MATCH，global step 48200 一致。"
+      },
+      "resumedFrom": null,
+      "note": "核对组 A（成功组）2/3：同配置复跑，阶段耗时一致"
+    },
+    {
+      "id": "run-0245",
+      "seq": 245,
+      "createdAt": "2026-12-08T09:35:12+08:00",
+      "source": "seed",
+      "status": "success",
+      "config": {
+        "nodes": 4,
+        "partitioned": true
+      },
+      "sourceTopology": {
+        "version": "source-topology/decoder-v4-4worker-parameter-sharding/v1.4.0",
+        "name": "decoder-v4 源训练拓扑 · 4 worker · 参数分片",
+        "nodes": 4,
+        "mode": "PARAMETER SHARDING"
+      },
+      "targetTopology": {
+        "version": "target-topology/4-worker-parameter-sharding/v1",
+        "name": "目标迁移拓扑 · 4 工作节点 · 参数分片",
+        "nodes": 4,
+        "mode": "PARAMETER SHARDING"
+      },
+      "targetLayoutDigest": "aa3e0f02",
+      "capacity": {
+        "valid": false,
+        "maxUtilizationPct": 118.8,
+        "overloadedNodes": [
+          "worker-02 114/96 GB"
+        ],
+        "slots": [
+          {
+            "nodeId": "worker-01",
+            "shardIds": [
+              "S0",
+              "S4"
+            ],
+            "usedGb": 96,
+            "capacityGb": 96,
+            "utilizationPct": 100,
+            "overCapacity": false
+          },
+          {
+            "nodeId": "worker-02",
+            "shardIds": [
+              "S1",
+              "S5"
+            ],
+            "usedGb": 114,
+            "capacityGb": 96,
+            "utilizationPct": 118.8,
+            "overCapacity": true
+          },
+          {
+            "nodeId": "worker-03",
+            "shardIds": [
+              "S2"
+            ],
+            "usedGb": 48,
+            "capacityGb": 96,
+            "utilizationPct": 50,
+            "overCapacity": false
+          },
+          {
+            "nodeId": "worker-04",
+            "shardIds": [
+              "S3"
+            ],
+            "usedGb": 66,
+            "capacityGb": 96,
+            "utilizationPct": 68.8,
+            "overCapacity": false
+          }
+        ]
+      },
+      "checkpoint": {
+        "id": "checkpoint-48200",
+        "model": "decoder-v4 / 18B",
+        "globalStep": 48200,
+        "optimizer": "AdamW",
+        "globalBatch": 512,
+        "shardCount": 6,
+        "tensorBytesGb": 108,
+        "optimizerBytesGb": 216,
+        "totalBytesGb": 324,
+        "digest": "a91c-e20f-53b8-c184-14da-7f33",
+        "integrity": "crc32 verified · tensor/optimizer digest 确定性样例"
+      },
+      "shards": [
+        {
+          "id": "S0",
+          "weightGb": 18,
+          "optimizerGb": 36,
+          "totalGb": 54,
+          "tensorDigest": "a91c"
+        },
+        {
+          "id": "S1",
+          "weightGb": 20,
+          "optimizerGb": 40,
+          "totalGb": 60,
+          "tensorDigest": "e20f"
+        },
+        {
+          "id": "S2",
+          "weightGb": 16,
+          "optimizerGb": 32,
+          "totalGb": 48,
+          "tensorDigest": "53b8"
+        },
+        {
+          "id": "S3",
+          "weightGb": 22,
+          "optimizerGb": 44,
+          "totalGb": 66,
+          "tensorDigest": "c184"
+        },
+        {
+          "id": "S4",
+          "weightGb": 14,
+          "optimizerGb": 28,
+          "totalGb": 42,
+          "tensorDigest": "14da"
+        },
+        {
+          "id": "S5",
+          "weightGb": 18,
+          "optimizerGb": 36,
+          "totalGb": 54,
+          "tensorDigest": "7f33"
+        }
+      ],
+      "pauseCount": 0,
+      "phases": [
+        {
+          "key": "freeze",
+          "label": "冻结",
+          "seconds": 8,
+          "state": "done"
+        },
+        {
+          "key": "package",
+          "label": "打包",
+          "seconds": 21,
+          "state": "done"
+        },
+        {
+          "key": "transfer",
+          "label": "传输",
+          "seconds": 47,
+          "state": "done"
+        },
+        {
+          "key": "restore",
+          "label": "恢复",
+          "seconds": 18,
+          "state": "done"
+        }
+      ],
+      "transferSeconds": 47,
+      "durationSeconds": 94,
+      "confirmedShards": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "failedPhase": null,
+      "failedStageLabel": null,
+      "recovery": {
+        "status": "verified",
+        "confirmedShards": [
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "matchedShards": [
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "expectedShardCount": 6,
+        "verifiedCount": 6,
+        "percent": 100,
+        "digestCheck": "all-match",
+        "conclusion": "恢复校验通过：6/6 分片 tensor/optimizer 摘要全部 MATCH，global step 48200 一致。"
+      },
+      "resumedFrom": null,
+      "note": "核对组 A（成功组）3/3：同配置复跑，阶段耗时一致"
+    },
+    {
+      "id": "run-0246",
+      "seq": 246,
+      "createdAt": "2026-12-08T09:41:03+08:00",
+      "source": "seed",
+      "status": "interrupted",
+      "config": {
+        "nodes": 4,
+        "partitioned": true
+      },
+      "sourceTopology": {
+        "version": "source-topology/decoder-v4-4worker-parameter-sharding/v1.4.0",
+        "name": "decoder-v4 源训练拓扑 · 4 worker · 参数分片",
+        "nodes": 4,
+        "mode": "PARAMETER SHARDING"
+      },
+      "targetTopology": {
+        "version": "target-topology/4-worker-parameter-sharding/v1",
+        "name": "目标迁移拓扑 · 4 工作节点 · 参数分片",
+        "nodes": 4,
+        "mode": "PARAMETER SHARDING"
+      },
+      "targetLayoutDigest": "aa3e0f02",
+      "capacity": {
+        "valid": false,
+        "maxUtilizationPct": 118.8,
+        "overloadedNodes": [
+          "worker-02 114/96 GB"
+        ],
+        "slots": [
+          {
+            "nodeId": "worker-01",
+            "shardIds": [
+              "S0",
+              "S4"
+            ],
+            "usedGb": 96,
+            "capacityGb": 96,
+            "utilizationPct": 100,
+            "overCapacity": false
+          },
+          {
+            "nodeId": "worker-02",
+            "shardIds": [
+              "S1",
+              "S5"
+            ],
+            "usedGb": 114,
+            "capacityGb": 96,
+            "utilizationPct": 118.8,
+            "overCapacity": true
+          },
+          {
+            "nodeId": "worker-03",
+            "shardIds": [
+              "S2"
+            ],
+            "usedGb": 48,
+            "capacityGb": 96,
+            "utilizationPct": 50,
+            "overCapacity": false
+          },
+          {
+            "nodeId": "worker-04",
+            "shardIds": [
+              "S3"
+            ],
+            "usedGb": 66,
+            "capacityGb": 96,
+            "utilizationPct": 68.8,
+            "overCapacity": false
+          }
+        ]
+      },
+      "checkpoint": {
+        "id": "checkpoint-48200",
+        "model": "decoder-v4 / 18B",
+        "globalStep": 48200,
+        "optimizer": "AdamW",
+        "globalBatch": 512,
+        "shardCount": 6,
+        "tensorBytesGb": 108,
+        "optimizerBytesGb": 216,
+        "totalBytesGb": 324,
+        "digest": "a91c-e20f-53b8-c184-14da-7f33",
+        "integrity": "crc32 verified · tensor/optimizer digest 确定性样例"
+      },
+      "shards": [
+        {
+          "id": "S0",
+          "weightGb": 18,
+          "optimizerGb": 36,
+          "totalGb": 54,
+          "tensorDigest": "a91c"
+        },
+        {
+          "id": "S1",
+          "weightGb": 20,
+          "optimizerGb": 40,
+          "totalGb": 60,
+          "tensorDigest": "e20f"
+        },
+        {
+          "id": "S2",
+          "weightGb": 16,
+          "optimizerGb": 32,
+          "totalGb": 48,
+          "tensorDigest": "53b8"
+        },
+        {
+          "id": "S3",
+          "weightGb": 22,
+          "optimizerGb": 44,
+          "totalGb": 66,
+          "tensorDigest": "c184"
+        },
+        {
+          "id": "S4",
+          "weightGb": 14,
+          "optimizerGb": 28,
+          "totalGb": 42,
+          "tensorDigest": "14da"
+        },
+        {
+          "id": "S5",
+          "weightGb": 18,
+          "optimizerGb": 36,
+          "totalGb": 54,
+          "tensorDigest": "7f33"
+        }
+      ],
+      "pauseCount": 1,
+      "phases": [
+        {
+          "key": "freeze",
+          "label": "冻结",
+          "seconds": 8,
+          "state": "done",
+          "note": "global step 48200 已固定"
+        },
+        {
+          "key": "package",
+          "label": "打包",
+          "seconds": 21,
+          "state": "done",
+          "note": "边界已确认分片：S0、S1"
+        },
+        {
+          "key": "transfer",
+          "label": "传输",
+          "seconds": 16,
+          "state": "failed",
+          "note": "停在提交目标拓扑边界，目标拓扑未提交"
+        },
+        {
+          "key": "restore",
+          "label": "恢复",
+          "seconds": 0,
+          "state": "skipped",
+          "note": "未进入恢复并校验"
+        }
+      ],
+      "transferSeconds": 16,
+      "durationSeconds": 45,
+      "confirmedShards": [
+        "S0",
+        "S1"
+      ],
+      "failedPhase": "transfer",
+      "failedStageLabel": "提交目标拓扑",
+      "recovery": {
+        "status": "incomplete",
+        "confirmedShards": [
+          "S0",
+          "S1"
+        ],
+        "matchedShards": [
+          "S0",
+          "S1"
+        ],
+        "expectedShardCount": 6,
+        "verifiedCount": 2,
+        "percent": 33,
+        "digestCheck": "partial",
+        "conclusion": "中断后未恢复：仅 2/6 分片已确认（33%），提交目标拓扑阶段失败，恢复结论不通过；已确认分片可在续跑时跳过。"
+      },
+      "resumedFrom": null,
+      "note": "核对组 B（中断未恢复组）1/2：模拟中断后未继续，停于提交目标拓扑"
+    },
+    {
+      "id": "run-0247",
+      "seq": 247,
+      "createdAt": "2026-12-08T09:47:20+08:00",
+      "source": "seed",
+      "status": "interrupted",
+      "config": {
+        "nodes": 4,
+        "partitioned": true
+      },
+      "sourceTopology": {
+        "version": "source-topology/decoder-v4-4worker-parameter-sharding/v1.4.0",
+        "name": "decoder-v4 源训练拓扑 · 4 worker · 参数分片",
+        "nodes": 4,
+        "mode": "PARAMETER SHARDING"
+      },
+      "targetTopology": {
+        "version": "target-topology/4-worker-parameter-sharding/v1",
+        "name": "目标迁移拓扑 · 4 工作节点 · 参数分片",
+        "nodes": 4,
+        "mode": "PARAMETER SHARDING"
+      },
+      "targetLayoutDigest": "aa3e0f02",
+      "capacity": {
+        "valid": false,
+        "maxUtilizationPct": 118.8,
+        "overloadedNodes": [
+          "worker-02 114/96 GB"
+        ],
+        "slots": [
+          {
+            "nodeId": "worker-01",
+            "shardIds": [
+              "S0",
+              "S4"
+            ],
+            "usedGb": 96,
+            "capacityGb": 96,
+            "utilizationPct": 100,
+            "overCapacity": false
+          },
+          {
+            "nodeId": "worker-02",
+            "shardIds": [
+              "S1",
+              "S5"
+            ],
+            "usedGb": 114,
+            "capacityGb": 96,
+            "utilizationPct": 118.8,
+            "overCapacity": true
+          },
+          {
+            "nodeId": "worker-03",
+            "shardIds": [
+              "S2"
+            ],
+            "usedGb": 48,
+            "capacityGb": 96,
+            "utilizationPct": 50,
+            "overCapacity": false
+          },
+          {
+            "nodeId": "worker-04",
+            "shardIds": [
+              "S3"
+            ],
+            "usedGb": 66,
+            "capacityGb": 96,
+            "utilizationPct": 68.8,
+            "overCapacity": false
+          }
+        ]
+      },
+      "checkpoint": {
+        "id": "checkpoint-48200",
+        "model": "decoder-v4 / 18B",
+        "globalStep": 48200,
+        "optimizer": "AdamW",
+        "globalBatch": 512,
+        "shardCount": 6,
+        "tensorBytesGb": 108,
+        "optimizerBytesGb": 216,
+        "totalBytesGb": 324,
+        "digest": "a91c-e20f-53b8-c184-14da-7f33",
+        "integrity": "crc32 verified · tensor/optimizer digest 确定性样例"
+      },
+      "shards": [
+        {
+          "id": "S0",
+          "weightGb": 18,
+          "optimizerGb": 36,
+          "totalGb": 54,
+          "tensorDigest": "a91c"
+        },
+        {
+          "id": "S1",
+          "weightGb": 20,
+          "optimizerGb": 40,
+          "totalGb": 60,
+          "tensorDigest": "e20f"
+        },
+        {
+          "id": "S2",
+          "weightGb": 16,
+          "optimizerGb": 32,
+          "totalGb": 48,
+          "tensorDigest": "53b8"
+        },
+        {
+          "id": "S3",
+          "weightGb": 22,
+          "optimizerGb": 44,
+          "totalGb": 66,
+          "tensorDigest": "c184"
+        },
+        {
+          "id": "S4",
+          "weightGb": 14,
+          "optimizerGb": 28,
+          "totalGb": 42,
+          "tensorDigest": "14da"
+        },
+        {
+          "id": "S5",
+          "weightGb": 18,
+          "optimizerGb": 36,
+          "totalGb": 54,
+          "tensorDigest": "7f33"
+        }
+      ],
+      "pauseCount": 1,
+      "phases": [
+        {
+          "key": "freeze",
+          "label": "冻结",
+          "seconds": 8,
+          "state": "done",
+          "note": "global step 48200 已固定"
+        },
+        {
+          "key": "package",
+          "label": "打包",
+          "seconds": 21,
+          "state": "done",
+          "note": "边界已确认分片：S0、S1"
+        },
+        {
+          "key": "transfer",
+          "label": "传输",
+          "seconds": 16,
+          "state": "failed",
+          "note": "停在提交目标拓扑边界，目标拓扑未提交"
+        },
+        {
+          "key": "restore",
+          "label": "恢复",
+          "seconds": 0,
+          "state": "skipped",
+          "note": "未进入恢复并校验"
+        }
+      ],
+      "transferSeconds": 16,
+      "durationSeconds": 45,
+      "confirmedShards": [
+        "S0",
+        "S1"
+      ],
+      "failedPhase": "transfer",
+      "failedStageLabel": "提交目标拓扑",
+      "recovery": {
+        "status": "incomplete",
+        "confirmedShards": [
+          "S0",
+          "S1"
+        ],
+        "matchedShards": [
+          "S0",
+          "S1"
+        ],
+        "expectedShardCount": 6,
+        "verifiedCount": 2,
+        "percent": 33,
+        "digestCheck": "partial",
+        "conclusion": "中断后未恢复：仅 2/6 分片已确认（33%），提交目标拓扑阶段失败，恢复结论不通过；已确认分片可在续跑时跳过。"
+      },
+      "resumedFrom": null,
+      "note": "核对组 B（中断未恢复组）2/2：模拟中断后未继续，仅 S0、S1 已确认"
+    }
+  ],
+  "groups": [
+    {
+      "key": "4n-parameter-sharding",
+      "config": {
+        "nodes": 4,
+        "partitioned": true
+      },
+      "targetTopologyVersion": "target-topology/4-worker-parameter-sharding/v1",
+      "totalRuns": 5,
+      "successRuns": [
+        {
+          "id": "run-0243",
+          "seq": 243,
+          "createdAt": "2026-12-08T09:24:31+08:00",
+          "source": "seed",
+          "status": "success",
+          "config": {
+            "nodes": 4,
+            "partitioned": true
+          },
+          "sourceTopology": {
+            "version": "source-topology/decoder-v4-4worker-parameter-sharding/v1.4.0",
+            "name": "decoder-v4 源训练拓扑 · 4 worker · 参数分片",
+            "nodes": 4,
+            "mode": "PARAMETER SHARDING"
+          },
+          "targetTopology": {
+            "version": "target-topology/4-worker-parameter-sharding/v1",
+            "name": "目标迁移拓扑 · 4 工作节点 · 参数分片",
+            "nodes": 4,
+            "mode": "PARAMETER SHARDING"
+          },
+          "targetLayoutDigest": "aa3e0f02",
+          "capacity": {
+            "valid": false,
+            "maxUtilizationPct": 118.8,
+            "overloadedNodes": [
+              "worker-02 114/96 GB"
+            ],
+            "slots": [
+              {
+                "nodeId": "worker-01",
+                "shardIds": [
+                  "S0",
+                  "S4"
+                ],
+                "usedGb": 96,
+                "capacityGb": 96,
+                "utilizationPct": 100,
+                "overCapacity": false
+              },
+              {
+                "nodeId": "worker-02",
+                "shardIds": [
+                  "S1",
+                  "S5"
+                ],
+                "usedGb": 114,
+                "capacityGb": 96,
+                "utilizationPct": 118.8,
+                "overCapacity": true
+              },
+              {
+                "nodeId": "worker-03",
+                "shardIds": [
+                  "S2"
+                ],
+                "usedGb": 48,
+                "capacityGb": 96,
+                "utilizationPct": 50,
+                "overCapacity": false
+              },
+              {
+                "nodeId": "worker-04",
+                "shardIds": [
+                  "S3"
+                ],
+                "usedGb": 66,
+                "capacityGb": 96,
+                "utilizationPct": 68.8,
+                "overCapacity": false
+              }
+            ]
+          },
+          "checkpoint": {
+            "id": "checkpoint-48200",
+            "model": "decoder-v4 / 18B",
+            "globalStep": 48200,
+            "optimizer": "AdamW",
+            "globalBatch": 512,
+            "shardCount": 6,
+            "tensorBytesGb": 108,
+            "optimizerBytesGb": 216,
+            "totalBytesGb": 324,
+            "digest": "a91c-e20f-53b8-c184-14da-7f33",
+            "integrity": "crc32 verified · tensor/optimizer digest 确定性样例"
+          },
+          "shards": [
+            {
+              "id": "S0",
+              "weightGb": 18,
+              "optimizerGb": 36,
+              "totalGb": 54,
+              "tensorDigest": "a91c"
+            },
+            {
+              "id": "S1",
+              "weightGb": 20,
+              "optimizerGb": 40,
+              "totalGb": 60,
+              "tensorDigest": "e20f"
+            },
+            {
+              "id": "S2",
+              "weightGb": 16,
+              "optimizerGb": 32,
+              "totalGb": 48,
+              "tensorDigest": "53b8"
+            },
+            {
+              "id": "S3",
+              "weightGb": 22,
+              "optimizerGb": 44,
+              "totalGb": 66,
+              "tensorDigest": "c184"
+            },
+            {
+              "id": "S4",
+              "weightGb": 14,
+              "optimizerGb": 28,
+              "totalGb": 42,
+              "tensorDigest": "14da"
+            },
+            {
+              "id": "S5",
+              "weightGb": 18,
+              "optimizerGb": 36,
+              "totalGb": 54,
+              "tensorDigest": "7f33"
+            }
+          ],
+          "pauseCount": 0,
+          "phases": [
+            {
+              "key": "freeze",
+              "label": "冻结",
+              "seconds": 8,
+              "state": "done"
+            },
+            {
+              "key": "package",
+              "label": "打包",
+              "seconds": 21,
+              "state": "done"
+            },
+            {
+              "key": "transfer",
+              "label": "传输",
+              "seconds": 47,
+              "state": "done"
+            },
+            {
+              "key": "restore",
+              "label": "恢复",
+              "seconds": 18,
+              "state": "done"
+            }
+          ],
+          "transferSeconds": 47,
+          "durationSeconds": 94,
+          "confirmedShards": [
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "failedPhase": null,
+          "failedStageLabel": null,
+          "recovery": {
+            "status": "verified",
+            "confirmedShards": [
+              "S0",
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5"
+            ],
+            "matchedShards": [
+              "S0",
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5"
+            ],
+            "expectedShardCount": 6,
+            "verifiedCount": 6,
+            "percent": 100,
+            "digestCheck": "all-match",
+            "conclusion": "恢复校验通过：6/6 分片 tensor/optimizer 摘要全部 MATCH，global step 48200 一致。"
+          },
+          "resumedFrom": null,
+          "note": "核对组 A（成功组）1/3：基线配置全量迁移并通过恢复校验"
+        },
+        {
+          "id": "run-0244",
+          "seq": 244,
+          "createdAt": "2026-12-08T09:29:58+08:00",
+          "source": "seed",
+          "status": "success",
+          "config": {
+            "nodes": 4,
+            "partitioned": true
+          },
+          "sourceTopology": {
+            "version": "source-topology/decoder-v4-4worker-parameter-sharding/v1.4.0",
+            "name": "decoder-v4 源训练拓扑 · 4 worker · 参数分片",
+            "nodes": 4,
+            "mode": "PARAMETER SHARDING"
+          },
+          "targetTopology": {
+            "version": "target-topology/4-worker-parameter-sharding/v1",
+            "name": "目标迁移拓扑 · 4 工作节点 · 参数分片",
+            "nodes": 4,
+            "mode": "PARAMETER SHARDING"
+          },
+          "targetLayoutDigest": "aa3e0f02",
+          "capacity": {
+            "valid": false,
+            "maxUtilizationPct": 118.8,
+            "overloadedNodes": [
+              "worker-02 114/96 GB"
+            ],
+            "slots": [
+              {
+                "nodeId": "worker-01",
+                "shardIds": [
+                  "S0",
+                  "S4"
+                ],
+                "usedGb": 96,
+                "capacityGb": 96,
+                "utilizationPct": 100,
+                "overCapacity": false
+              },
+              {
+                "nodeId": "worker-02",
+                "shardIds": [
+                  "S1",
+                  "S5"
+                ],
+                "usedGb": 114,
+                "capacityGb": 96,
+                "utilizationPct": 118.8,
+                "overCapacity": true
+              },
+              {
+                "nodeId": "worker-03",
+                "shardIds": [
+                  "S2"
+                ],
+                "usedGb": 48,
+                "capacityGb": 96,
+                "utilizationPct": 50,
+                "overCapacity": false
+              },
+              {
+                "nodeId": "worker-04",
+                "shardIds": [
+                  "S3"
+                ],
+                "usedGb": 66,
+                "capacityGb": 96,
+                "utilizationPct": 68.8,
+                "overCapacity": false
+              }
+            ]
+          },
+          "checkpoint": {
+            "id": "checkpoint-48200",
+            "model": "decoder-v4 / 18B",
+            "globalStep": 48200,
+            "optimizer": "AdamW",
+            "globalBatch": 512,
+            "shardCount": 6,
+            "tensorBytesGb": 108,
+            "optimizerBytesGb": 216,
+            "totalBytesGb": 324,
+            "digest": "a91c-e20f-53b8-c184-14da-7f33",
+            "integrity": "crc32 verified · tensor/optimizer digest 确定性样例"
+          },
+          "shards": [
+            {
+              "id": "S0",
+              "weightGb": 18,
+              "optimizerGb": 36,
+              "totalGb": 54,
+              "tensorDigest": "a91c"
+            },
+            {
+              "id": "S1",
+              "weightGb": 20,
+              "optimizerGb": 40,
+              "totalGb": 60,
+              "tensorDigest": "e20f"
+            },
+            {
+              "id": "S2",
+              "weightGb": 16,
+              "optimizerGb": 32,
+              "totalGb": 48,
+              "tensorDigest": "53b8"
+            },
+            {
+              "id": "S3",
+              "weightGb": 22,
+              "optimizerGb": 44,
+              "totalGb": 66,
+              "tensorDigest": "c184"
+            },
+            {
+              "id": "S4",
+              "weightGb": 14,
+              "optimizerGb": 28,
+              "totalGb": 42,
+              "tensorDigest": "14da"
+            },
+            {
+              "id": "S5",
+              "weightGb": 18,
+              "optimizerGb": 36,
+              "totalGb": 54,
+              "tensorDigest": "7f33"
+            }
+          ],
+          "pauseCount": 0,
+          "phases": [
+            {
+              "key": "freeze",
+              "label": "冻结",
+              "seconds": 8,
+              "state": "done"
+            },
+            {
+              "key": "package",
+              "label": "打包",
+              "seconds": 21,
+              "state": "done"
+            },
+            {
+              "key": "transfer",
+              "label": "传输",
+              "seconds": 47,
+              "state": "done"
+            },
+            {
+              "key": "restore",
+              "label": "恢复",
+              "seconds": 18,
+              "state": "done"
+            }
+          ],
+          "transferSeconds": 47,
+          "durationSeconds": 94,
+          "confirmedShards": [
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "failedPhase": null,
+          "failedStageLabel": null,
+          "recovery": {
+            "status": "verified",
+            "confirmedShards": [
+              "S0",
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5"
+            ],
+            "matchedShards": [
+              "S0",
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5"
+            ],
+            "expectedShardCount": 6,
+            "verifiedCount": 6,
+            "percent": 100,
+            "digestCheck": "all-match",
+            "conclusion": "恢复校验通过：6/6 分片 tensor/optimizer 摘要全部 MATCH，global step 48200 一致。"
+          },
+          "resumedFrom": null,
+          "note": "核对组 A（成功组）2/3：同配置复跑，阶段耗时一致"
+        },
+        {
+          "id": "run-0245",
+          "seq": 245,
+          "createdAt": "2026-12-08T09:35:12+08:00",
+          "source": "seed",
+          "status": "success",
+          "config": {
+            "nodes": 4,
+            "partitioned": true
+          },
+          "sourceTopology": {
+            "version": "source-topology/decoder-v4-4worker-parameter-sharding/v1.4.0",
+            "name": "decoder-v4 源训练拓扑 · 4 worker · 参数分片",
+            "nodes": 4,
+            "mode": "PARAMETER SHARDING"
+          },
+          "targetTopology": {
+            "version": "target-topology/4-worker-parameter-sharding/v1",
+            "name": "目标迁移拓扑 · 4 工作节点 · 参数分片",
+            "nodes": 4,
+            "mode": "PARAMETER SHARDING"
+          },
+          "targetLayoutDigest": "aa3e0f02",
+          "capacity": {
+            "valid": false,
+            "maxUtilizationPct": 118.8,
+            "overloadedNodes": [
+              "worker-02 114/96 GB"
+            ],
+            "slots": [
+              {
+                "nodeId": "worker-01",
+                "shardIds": [
+                  "S0",
+                  "S4"
+                ],
+                "usedGb": 96,
+                "capacityGb": 96,
+                "utilizationPct": 100,
+                "overCapacity": false
+              },
+              {
+                "nodeId": "worker-02",
+                "shardIds": [
+                  "S1",
+                  "S5"
+                ],
+                "usedGb": 114,
+                "capacityGb": 96,
+                "utilizationPct": 118.8,
+                "overCapacity": true
+              },
+              {
+                "nodeId": "worker-03",
+                "shardIds": [
+                  "S2"
+                ],
+                "usedGb": 48,
+                "capacityGb": 96,
+                "utilizationPct": 50,
+                "overCapacity": false
+              },
+              {
+                "nodeId": "worker-04",
+                "shardIds": [
+                  "S3"
+                ],
+                "usedGb": 66,
+                "capacityGb": 96,
+                "utilizationPct": 68.8,
+                "overCapacity": false
+              }
+            ]
+          },
+          "checkpoint": {
+            "id": "checkpoint-48200",
+            "model": "decoder-v4 / 18B",
+            "globalStep": 48200,
+            "optimizer": "AdamW",
+            "globalBatch": 512,
+            "shardCount": 6,
+            "tensorBytesGb": 108,
+            "optimizerBytesGb": 216,
+            "totalBytesGb": 324,
+            "digest": "a91c-e20f-53b8-c184-14da-7f33",
+            "integrity": "crc32 verified · tensor/optimizer digest 确定性样例"
+          },
+          "shards": [
+            {
+              "id": "S0",
+              "weightGb": 18,
+              "optimizerGb": 36,
+              "totalGb": 54,
+              "tensorDigest": "a91c"
+            },
+            {
+              "id": "S1",
+              "weightGb": 20,
+              "optimizerGb": 40,
+              "totalGb": 60,
+              "tensorDigest": "e20f"
+            },
+            {
+              "id": "S2",
+              "weightGb": 16,
+              "optimizerGb": 32,
+              "totalGb": 48,
+              "tensorDigest": "53b8"
+            },
+            {
+              "id": "S3",
+              "weightGb": 22,
+              "optimizerGb": 44,
+              "totalGb": 66,
+              "tensorDigest": "c184"
+            },
+            {
+              "id": "S4",
+              "weightGb": 14,
+              "optimizerGb": 28,
+              "totalGb": 42,
+              "tensorDigest": "14da"
+            },
+            {
+              "id": "S5",
+              "weightGb": 18,
+              "optimizerGb": 36,
+              "totalGb": 54,
+              "tensorDigest": "7f33"
+            }
+          ],
+          "pauseCount": 0,
+          "phases": [
+            {
+              "key": "freeze",
+              "label": "冻结",
+              "seconds": 8,
+              "state": "done"
+            },
+            {
+              "key": "package",
+              "label": "打包",
+              "seconds": 21,
+              "state": "done"
+            },
+            {
+              "key": "transfer",
+              "label": "传输",
+              "seconds": 47,
+              "state": "done"
+            },
+            {
+              "key": "restore",
+              "label": "恢复",
+              "seconds": 18,
+              "state": "done"
+            }
+          ],
+          "transferSeconds": 47,
+          "durationSeconds": 94,
+          "confirmedShards": [
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5"
+          ],
+          "failedPhase": null,
+          "failedStageLabel": null,
+          "recovery": {
+            "status": "verified",
+            "confirmedShards": [
+              "S0",
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5"
+            ],
+            "matchedShards": [
+              "S0",
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5"
+            ],
+            "expectedShardCount": 6,
+            "verifiedCount": 6,
+            "percent": 100,
+            "digestCheck": "all-match",
+            "conclusion": "恢复校验通过：6/6 分片 tensor/optimizer 摘要全部 MATCH，global step 48200 一致。"
+          },
+          "resumedFrom": null,
+          "note": "核对组 A（成功组）3/3：同配置复跑，阶段耗时一致"
+        }
+      ],
+      "interruptedRuns": [
+        {
+          "id": "run-0246",
+          "seq": 246,
+          "createdAt": "2026-12-08T09:41:03+08:00",
+          "source": "seed",
+          "status": "interrupted",
+          "config": {
+            "nodes": 4,
+            "partitioned": true
+          },
+          "sourceTopology": {
+            "version": "source-topology/decoder-v4-4worker-parameter-sharding/v1.4.0",
+            "name": "decoder-v4 源训练拓扑 · 4 worker · 参数分片",
+            "nodes": 4,
+            "mode": "PARAMETER SHARDING"
+          },
+          "targetTopology": {
+            "version": "target-topology/4-worker-parameter-sharding/v1",
+            "name": "目标迁移拓扑 · 4 工作节点 · 参数分片",
+            "nodes": 4,
+            "mode": "PARAMETER SHARDING"
+          },
+          "targetLayoutDigest": "aa3e0f02",
+          "capacity": {
+            "valid": false,
+            "maxUtilizationPct": 118.8,
+            "overloadedNodes": [
+              "worker-02 114/96 GB"
+            ],
+            "slots": [
+              {
+                "nodeId": "worker-01",
+                "shardIds": [
+                  "S0",
+                  "S4"
+                ],
+                "usedGb": 96,
+                "capacityGb": 96,
+                "utilizationPct": 100,
+                "overCapacity": false
+              },
+              {
+                "nodeId": "worker-02",
+                "shardIds": [
+                  "S1",
+                  "S5"
+                ],
+                "usedGb": 114,
+                "capacityGb": 96,
+                "utilizationPct": 118.8,
+                "overCapacity": true
+              },
+              {
+                "nodeId": "worker-03",
+                "shardIds": [
+                  "S2"
+                ],
+                "usedGb": 48,
+                "capacityGb": 96,
+                "utilizationPct": 50,
+                "overCapacity": false
+              },
+              {
+                "nodeId": "worker-04",
+                "shardIds": [
+                  "S3"
+                ],
+                "usedGb": 66,
+                "capacityGb": 96,
+                "utilizationPct": 68.8,
+                "overCapacity": false
+              }
+            ]
+          },
+          "checkpoint": {
+            "id": "checkpoint-48200",
+            "model": "decoder-v4 / 18B",
+            "globalStep": 48200,
+            "optimizer": "AdamW",
+            "globalBatch": 512,
+            "shardCount": 6,
+            "tensorBytesGb": 108,
+            "optimizerBytesGb": 216,
+            "totalBytesGb": 324,
+            "digest": "a91c-e20f-53b8-c184-14da-7f33",
+            "integrity": "crc32 verified · tensor/optimizer digest 确定性样例"
+          },
+          "shards": [
+            {
+              "id": "S0",
+              "weightGb": 18,
+              "optimizerGb": 36,
+              "totalGb": 54,
+              "tensorDigest": "a91c"
+            },
+            {
+              "id": "S1",
+              "weightGb": 20,
+              "optimizerGb": 40,
+              "totalGb": 60,
+              "tensorDigest": "e20f"
+            },
+            {
+              "id": "S2",
+              "weightGb": 16,
+              "optimizerGb": 32,
+              "totalGb": 48,
+              "tensorDigest": "53b8"
+            },
+            {
+              "id": "S3",
+              "weightGb": 22,
+              "optimizerGb": 44,
+              "totalGb": 66,
+              "tensorDigest": "c184"
+            },
+            {
+              "id": "S4",
+              "weightGb": 14,
+              "optimizerGb": 28,
+              "totalGb": 42,
+              "tensorDigest": "14da"
+            },
+            {
+              "id": "S5",
+              "weightGb": 18,
+              "optimizerGb": 36,
+              "totalGb": 54,
+              "tensorDigest": "7f33"
+            }
+          ],
+          "pauseCount": 1,
+          "phases": [
+            {
+              "key": "freeze",
+              "label": "冻结",
+              "seconds": 8,
+              "state": "done",
+              "note": "global step 48200 已固定"
+            },
+            {
+              "key": "package",
+              "label": "打包",
+              "seconds": 21,
+              "state": "done",
+              "note": "边界已确认分片：S0、S1"
+            },
+            {
+              "key": "transfer",
+              "label": "传输",
+              "seconds": 16,
+              "state": "failed",
+              "note": "停在提交目标拓扑边界，目标拓扑未提交"
+            },
+            {
+              "key": "restore",
+              "label": "恢复",
+              "seconds": 0,
+              "state": "skipped",
+              "note": "未进入恢复并校验"
+            }
+          ],
+          "transferSeconds": 16,
+          "durationSeconds": 45,
+          "confirmedShards": [
+            "S0",
+            "S1"
+          ],
+          "failedPhase": "transfer",
+          "failedStageLabel": "提交目标拓扑",
+          "recovery": {
+            "status": "incomplete",
+            "confirmedShards": [
+              "S0",
+              "S1"
+            ],
+            "matchedShards": [
+              "S0",
+              "S1"
+            ],
+            "expectedShardCount": 6,
+            "verifiedCount": 2,
+            "percent": 33,
+            "digestCheck": "partial",
+            "conclusion": "中断后未恢复：仅 2/6 分片已确认（33%），提交目标拓扑阶段失败，恢复结论不通过；已确认分片可在续跑时跳过。"
+          },
+          "resumedFrom": null,
+          "note": "核对组 B（中断未恢复组）1/2：模拟中断后未继续，停于提交目标拓扑"
+        },
+        {
+          "id": "run-0247",
+          "seq": 247,
+          "createdAt": "2026-12-08T09:47:20+08:00",
+          "source": "seed",
+          "status": "interrupted",
+          "config": {
+            "nodes": 4,
+            "partitioned": true
+          },
+          "sourceTopology": {
+            "version": "source-topology/decoder-v4-4worker-parameter-sharding/v1.4.0",
+            "name": "decoder-v4 源训练拓扑 · 4 worker · 参数分片",
+            "nodes": 4,
+            "mode": "PARAMETER SHARDING"
+          },
+          "targetTopology": {
+            "version": "target-topology/4-worker-parameter-sharding/v1",
+            "name": "目标迁移拓扑 · 4 工作节点 · 参数分片",
+            "nodes": 4,
+            "mode": "PARAMETER SHARDING"
+          },
+          "targetLayoutDigest": "aa3e0f02",
+          "capacity": {
+            "valid": false,
+            "maxUtilizationPct": 118.8,
+            "overloadedNodes": [
+              "worker-02 114/96 GB"
+            ],
+            "slots": [
+              {
+                "nodeId": "worker-01",
+                "shardIds": [
+                  "S0",
+                  "S4"
+                ],
+                "usedGb": 96,
+                "capacityGb": 96,
+                "utilizationPct": 100,
+                "overCapacity": false
+              },
+              {
+                "nodeId": "worker-02",
+                "shardIds": [
+                  "S1",
+                  "S5"
+                ],
+                "usedGb": 114,
+                "capacityGb": 96,
+                "utilizationPct": 118.8,
+                "overCapacity": true
+              },
+              {
+                "nodeId": "worker-03",
+                "shardIds": [
+                  "S2"
+                ],
+                "usedGb": 48,
+                "capacityGb": 96,
+                "utilizationPct": 50,
+                "overCapacity": false
+              },
+              {
+                "nodeId": "worker-04",
+                "shardIds": [
+                  "S3"
+                ],
+                "usedGb": 66,
+                "capacityGb": 96,
+                "utilizationPct": 68.8,
+                "overCapacity": false
+              }
+            ]
+          },
+          "checkpoint": {
+            "id": "checkpoint-48200",
+            "model": "decoder-v4 / 18B",
+            "globalStep": 48200,
+            "optimizer": "AdamW",
+            "globalBatch": 512,
+            "shardCount": 6,
+            "tensorBytesGb": 108,
+            "optimizerBytesGb": 216,
+            "totalBytesGb": 324,
+            "digest": "a91c-e20f-53b8-c184-14da-7f33",
+            "integrity": "crc32 verified · tensor/optimizer digest 确定性样例"
+          },
+          "shards": [
+            {
+              "id": "S0",
+              "weightGb": 18,
+              "optimizerGb": 36,
+              "totalGb": 54,
+              "tensorDigest": "a91c"
+            },
+            {
+              "id": "S1",
+              "weightGb": 20,
+              "optimizerGb": 40,
+              "totalGb": 60,
+              "tensorDigest": "e20f"
+            },
+            {
+              "id": "S2",
+              "weightGb": 16,
+              "optimizerGb": 32,
+              "totalGb": 48,
+              "tensorDigest": "53b8"
+            },
+            {
+              "id": "S3",
+              "weightGb": 22,
+              "optimizerGb": 44,
+              "totalGb": 66,
+              "tensorDigest": "c184"
+            },
+            {
+              "id": "S4",
+              "weightGb": 14,
+              "optimizerGb": 28,
+              "totalGb": 42,
+              "tensorDigest": "14da"
+            },
+            {
+              "id": "S5",
+              "weightGb": 18,
+              "optimizerGb": 36,
+              "totalGb": 54,
+              "tensorDigest": "7f33"
+            }
+          ],
+          "pauseCount": 1,
+          "phases": [
+            {
+              "key": "freeze",
+              "label": "冻结",
+              "seconds": 8,
+              "state": "done",
+              "note": "global step 48200 已固定"
+            },
+            {
+              "key": "package",
+              "label": "打包",
+              "seconds": 21,
+              "state": "done",
+              "note": "边界已确认分片：S0、S1"
+            },
+            {
+              "key": "transfer",
+              "label": "传输",
+              "seconds": 16,
+              "state": "failed",
+              "note": "停在提交目标拓扑边界，目标拓扑未提交"
+            },
+            {
+              "key": "restore",
+              "label": "恢复",
+              "seconds": 0,
+              "state": "skipped",
+              "note": "未进入恢复并校验"
+            }
+          ],
+          "transferSeconds": 16,
+          "durationSeconds": 45,
+          "confirmedShards": [
+            "S0",
+            "S1"
+          ],
+          "failedPhase": "transfer",
+          "failedStageLabel": "提交目标拓扑",
+          "recovery": {
+            "status": "incomplete",
+            "confirmedShards": [
+              "S0",
+              "S1"
+            ],
+            "matchedShards": [
+              "S0",
+              "S1"
+            ],
+            "expectedShardCount": 6,
+            "verifiedCount": 2,
+            "percent": 33,
+            "digestCheck": "partial",
+            "conclusion": "中断后未恢复：仅 2/6 分片已确认（33%），提交目标拓扑阶段失败，恢复结论不通过；已确认分片可在续跑时跳过。"
+          },
+          "resumedFrom": null,
+          "note": "核对组 B（中断未恢复组）2/2：模拟中断后未继续，仅 S0、S1 已确认"
+        }
+      ],
+      "successCount": 3,
+      "interruptedCount": 2,
+      "successAvgDurationSeconds": 94,
+      "successAvgTransferSeconds": 47,
+      "successAvgPauseCount": 0,
+      "phaseAverages": {
+        "freeze": 8,
+        "package": 21,
+        "transfer": 47,
+        "restore": 18
+      },
+      "averageIncludingFailedSeconds": 74.4,
+      "excludedIds": [
+        "run-0246",
+        "run-0247"
+      ]
+    }
+  ],
+  "filterVerification": {
+    "rule": "仅 status=success、recovery.status=verified 且阶段耗时之和等于总时长的运行计入同配置成功均值；interrupted（中断后未恢复）运行只列示，不参与均值。",
+    "configKey": "4n-parameter-sharding",
+    "successIds": [
+      "run-0243",
+      "run-0244",
+      "run-0245"
+    ],
+    "interruptedIds": [
+      "run-0246",
+      "run-0247"
+    ],
+    "includedInAverageIds": [
+      "run-0243",
+      "run-0244",
+      "run-0245"
+    ],
+    "excludedFromAverageIds": [
+      "run-0246",
+      "run-0247"
+    ],
+    "successAverageDurationSeconds": 94,
+    "phaseAverageSeconds": {
+      "freeze": 8,
+      "package": 21,
+      "transfer": 47,
+      "restore": 18
+    },
+    "averageIfFailedIncludedSeconds": 74.4,
+    "contaminationDeltaSeconds": 19.6,
+    "phaseSumInvariantOk": true,
+    "invariantCheckedIds": [
+      "run-0243",
+      "run-0244",
+      "run-0245",
+      "run-0246",
+      "run-0247"
+    ]
+  },
+  "summary": {
+    "runCount": 5,
+    "successCount": 3,
+    "interruptedCount": 2,
+    "configGroupCount": 1,
+    "appendOnly": true
+  }
+}
